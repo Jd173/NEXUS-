@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NEXUS Chat UI</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <button class="new-chat-btn" id="newChatBtn">+ New chat</button>
+        <nav class="chat-history" aria-label="Chat history">
+          <p class="history-label">Recent</p>
+          <button class="history-item active" type="button">Starter conversation</button>
+          <button class="history-item" type="button">Product ideas</button>
+          <button class="history-item" type="button">Code helper</button>
+        </nav>
+        <div class="sidebar-footer">
+          <p class="brand-title">NEXUS AI</p>
+          <p class="brand-subtitle">Chat assistant interface</p>
+        </div>
+      </aside>
+
+      <main class="chat-panel">
+        <header class="topbar">
+          <h1>NEXUS Assistant</h1>
+          <span class="model-pill">GPT style UI</span>
+        </header>
+
+        <section class="messages" id="messages" aria-live="polite">
+          <article class="message assistant">
+            <div class="avatar">AI</div>
+            <div class="bubble">
+              Welcome! Ask me anything and I will reply in this demo chat box.
+            </div>
+          </article>
+        </section>
+
+        <form class="composer" id="composer">
+          <label class="sr-only" for="messageInput">Message</label>
+          <textarea
+            id="messageInput"
+            name="message"
+            rows="1"
+            maxlength="1200"
+            placeholder="Message NEXUS Assistant..."
+            required
+          ></textarea>
+          <button type="submit" id="sendBtn">Send</button>
+        </form>
+        <p class="disclaimer">This is a frontend demo chat UI, not a real AI backend.</p>
+      </main>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
