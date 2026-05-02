@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="NEXUS Chat - a ChatGPT-style UI with a working chat box and dark modern layout."
+    />
+    <title>NEXUS Chat</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-card">
+          <div class="brand-top">
+            <div class="brand-icon">N</div>
+            <div>
+              <p class="eyebrow">AI Workspace</p>
+              <h1>NEXUS Chat</h1>
+            </div>
+          </div>
+          <p class="brand-copy">A ChatGPT-style interface for chatting, writing, and brainstorming.</p>
+        </div>
+
+        <button id="new-chat-button" class="new-chat-button" type="button" data-new-chat>
+          + New chat
+        </button>
+
+        <section class="sidebar-section">
+          <p class="section-label">Recent chats</p>
+          <div class="history-list">
+            <button class="history-item active" type="button">Product planning session</button>
+            <button class="history-item" type="button">Code review summary</button>
+            <button class="history-item" type="button">Marketing ideas</button>
+          </div>
+        </section>
+
+        <section class="sidebar-section">
+          <p class="section-label">Capabilities</p>
+          <div class="capability-list">
+            <div class="capability-item">
+              <strong>Write faster</strong>
+              <span>Draft emails, copy, plans, and outlines.</span>
+            </div>
+            <div class="capability-item">
+              <strong>Explain clearly</strong>
+              <span>Break down coding topics and technical ideas.</span>
+            </div>
+            <div class="capability-item">
+              <strong>Brainstorm ideas</strong>
+              <span>Generate product, content, and business directions.</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="sidebar-footer">
+          <div class="usage-card">
+            <span>Chats today</span>
+            <strong data-chat-count>0</strong>
+          </div>
+        </div>
+      </aside>
+
+      <main class="chat-layout">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Model</p>
+            <h2>GPT-style assistant UI</h2>
+          </div>
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            Online
+          </div>
+        </header>
+
+        <section class="messages">
+          <div class="hero-panel">
+            <span class="hero-badge">Smart assistant demo</span>
+            <h3>What can I help with?</h3>
+            <p>
+              This app gives you a polished ChatGPT-like layout with a dark sidebar, message thread,
+              quick prompt cards, and a working chat box.
+            </p>
+
+            <div class="prompt-grid" data-prompts>
+              <button class="prompt-card" type="button" data-prompt="Build me a landing page for a SaaS product">
+                Build me a landing page for a SaaS product
+              </button>
+              <button class="prompt-card" type="button" data-prompt="Explain React hooks in simple terms">
+                Explain React hooks in simple terms
+              </button>
+              <button class="prompt-card" type="button" data-prompt="Write a professional email reply">
+                Write a professional email reply
+              </button>
+              <button class="prompt-card" type="button" data-prompt="Help me plan a mobile app idea">
+                Help me plan a mobile app idea
+              </button>
+            </div>
+          </div>
+
+          <section
+            id="message-list"
+            class="message-list"
+            aria-label="Conversation"
+            data-message-list
+          ></section>
+        </section>
+
+        <div class="composer-wrap">
+          <div class="composer">
+            <form id="composer-form" class="composer-form" data-composer-form>
+              <label class="sr-only" for="message-input">Message NEXUS Chat</label>
+              <textarea
+                id="message-input"
+                class="composer-input"
+                placeholder="Message NEXUS Chat..."
+                rows="3"
+                data-composer-input
+              ></textarea>
+
+              <div class="composer-actions">
+                <span class="composer-hint">Press Enter to send. Use Shift + Enter for a new line.</span>
+                <button id="send-button" class="send-button" type="submit" data-send-button>Send</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="./src/app.js"></script>
+  </body>
+</html>
