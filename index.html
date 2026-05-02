@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NEXUS Chat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="sidebar__top">
+          <button class="sidebar__new-chat" id="newChatButton" type="button">
+            <span class="sidebar__new-chat-icon">+</span>
+            New chat
+          </button>
+
+          <nav class="conversation-list" aria-label="Conversation history">
+            <button class="conversation-card conversation-card--active" type="button">
+              <span class="conversation-card__emoji">AI</span>
+              <span class="conversation-card__content">
+                <strong>Welcome to NEXUS</strong>
+                <small>Starter conversation</small>
+              </span>
+            </button>
+            <button class="conversation-card" type="button">
+              <span class="conversation-card__emoji">UX</span>
+              <span class="conversation-card__content">
+                <strong>Landing page ideas</strong>
+                <small>Saved concept</small>
+              </span>
+            </button>
+            <button class="conversation-card" type="button">
+              <span class="conversation-card__emoji">JS</span>
+              <span class="conversation-card__content">
+                <strong>Code assistant</strong>
+                <small>Frontend support</small>
+              </span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="sidebar__footer">
+          <div class="profile-card">
+            <div class="profile-card__avatar">N</div>
+            <div>
+              <strong>NEXUS Workspace</strong>
+              <small>AI chat experience</small>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="chat-panel">
+        <header class="chat-header">
+          <div>
+            <p class="eyebrow">Custom AI Interface</p>
+            <h1>NEXUS Chat</h1>
+          </div>
+          <div class="status-pill">
+            <span class="status-pill__dot"></span>
+            Online
+          </div>
+        </header>
+
+        <section class="hero" id="heroSection">
+          <div class="hero__copy">
+            <p class="eyebrow">ChatGPT-style UI</p>
+            <h2>Build, brainstorm, and ask questions in one sleek workspace.</h2>
+            <p>
+              This starter app gives you a polished chat layout with a sidebar,
+              prompt suggestions, a scrollable message feed, and an interactive chat box.
+            </p>
+          </div>
+
+          <div class="prompt-grid" aria-label="Suggested prompts">
+            <button class="prompt-card" type="button" data-prompt="Give me startup ideas for an AI coding assistant.">
+              <span>Startup ideas</span>
+              <strong>Generate product concepts</strong>
+            </button>
+            <button class="prompt-card" type="button" data-prompt="Help me design a landing page for my app.">
+              <span>Landing page</span>
+              <strong>Plan a homepage structure</strong>
+            </button>
+            <button class="prompt-card" type="button" data-prompt="Write a clean onboarding message for new users.">
+              <span>Onboarding copy</span>
+              <strong>Create a friendly first-run intro</strong>
+            </button>
+            <button class="prompt-card" type="button" data-prompt="Explain JavaScript promises in simple terms.">
+              <span>Code help</span>
+              <strong>Break down a technical topic</strong>
+            </button>
+          </div>
+        </section>
+
+        <section class="messages" id="messages" aria-live="polite">
+          <article class="message message--assistant">
+            <div class="message__avatar">AI</div>
+            <div class="message__bubble">
+              <p>Hello! I am your NEXUS assistant.</p>
+              <p>
+                Ask me something with the chat box below, or click one of the
+                suggested prompts to start a conversation.
+              </p>
+            </div>
+          </article>
+        </section>
+
+        <form class="composer" id="chatForm">
+          <label class="composer__field" for="chatInput">
+            <textarea
+              id="chatInput"
+              name="prompt"
+              rows="1"
+              placeholder="Message NEXUS..."
+              aria-label="Message input"
+            ></textarea>
+          </label>
+
+          <div class="composer__actions">
+            <p class="composer__hint">Shift + Enter for a new line</p>
+            <button class="composer__send" id="sendButton" type="submit">
+              Send
+            </button>
+          </div>
+        </form>
+      </main>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
